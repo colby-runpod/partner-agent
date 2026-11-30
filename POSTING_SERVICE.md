@@ -41,7 +41,7 @@ Keep /healthz and /readyz; every POST returns 410, including old Slack event/act
 ## Deployment plan (not executed)
 
 1. Obtain Colby's explicit production approval. Confirm manual pipeline catch-up and inspect the current backlog and receipts; the November 19 snapshot is not proof of today's state.
-2. Keep the shared Notion integration unchanged. Provision a dedicated Outbox-only token; wire NOTION_TOKEN to its new secret. Use only the bot token and restricted database credentials required for transport. No Anthropic/Gmail/guide secrets in this container.
+2. Keep the shared Notion integration unchanged. Colby approved reusing the IT-approved shared integration on November 30. Keep NOTION_TOKEN wired to team-partner-agent/pilot/notion-token; do not change integration permissions or rotate the shared token. The Outbox/receipt-only boundary is enforced by code, not by integration permissions. Use only the bot token and restricted database credentials required for transport. No Anthropic/Gmail/guide secrets in this container.
 3. Review Slack permissions separately with Colby: chat:write and history for public/private allowlisted destinations, including thread-history access. Disable old events/interactivity only with approval. The new service already has no handlers.
 4. Stop and verify all legacy poster/review tasks. Check pending sends and existing receipts before release. Never overlap the old poster (different lock) with the new one.
 5. Apply migrations/004_posting_delivery.sql with the migration identity, after the old writer stops. It preserves data and imports its receipts/uncertain-send fences. New runtime uses existing restricted agent_runtime credentials over verified TLS.
@@ -67,6 +67,6 @@ Automated tests cover all eight channels, isolated validation failures, rate lim
 | 7 Stall alert/recovery | Readiness tests; existing AWS email path retained; no Slack alert | Pending |
 | 8 OUT-375..427 recovery | Synthetic old-row ordering/receipt tests only | No backlog posts authorized or executed |
 
-Remaining release requirements: dedicated credentials, reviewed migration/cutover request, live history permissions, live crash/restart acceptance, actual backlog receipt audit and first natural lead verification. Unit tests are not a production delivery claim.
+Remaining release requirements: approved existing credentials, reviewed migration/cutover request, live history permissions, live crash/restart acceptance, actual backlog receipt audit and first natural lead verification. Unit tests are not a production delivery claim.
 
-Local validation on November 30: 582 Python tests pass, including 24 posting-service tests; git diff --check passes. Container build is pending Docker Desktop company sign-in. No production changes or Slack posts were made.
+Local validation on November 30: 582 Python tests pass, including 24 posting-service tests; git diff --check passes. Native and linux/amd64 container builds pass; image isolation and credential-free AMD64 standby health checks pass. Existing Notion token reads the Outbox schema/queue; Slack bot identity and history/thread reads pass for all eight destinations. Queue snapshot: 76 Queued, 74 eligible; all 74 pass mechanical validation. No write-permission probe or production posting test was performed. Receipt reconciliation and migration verification inside the AWS network remain pending. No production changes or Slack posts were made.
