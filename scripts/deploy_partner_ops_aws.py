@@ -64,7 +64,7 @@ def build_and_push(repository, tag):
     command("docker", "login", "--username", "AWS", "--password-stdin", registry,
             input_text=password)
     image = repository + ":" + tag
-    command("docker", "build", "--platform", "linux/amd64", "-t", image, ".")
+    command("docker", "build", "-f", "Dockerfile.partner-ops", "--platform", "linux/amd64", "-t", image, ".")
     command("docker", "push", image)
     details = aws("ecr", "describe-images", "--repository-name", repository.rsplit("/", 1)[-1],
                   "--image-ids", "imageTag=" + tag)

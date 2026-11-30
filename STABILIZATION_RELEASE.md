@@ -1,5 +1,7 @@
 # Intake stabilization release
 
+> Posting-only replacement is prepared, not deployed. See [POSTING_SERVICE.md](POSTING_SERVICE.md) for the November 29 contract and approval gate. The legacy intake description below is historical for the proposed Team Partner Agent runtime.
+
 Status: built and tested; not deployed. Existing automatic routing, owner rules, human holds and receipt-based delivery fences remain unchanged.
 
 ## Reliability

@@ -1,5 +1,7 @@
 # Partner Intake Operating Model implementation
 
+> Posting-only replacement is prepared, not deployed. See [POSTING_SERVICE.md](POSTING_SERVICE.md) for the November 29 contract and approval gate. The legacy intake description below is historical for the proposed Team Partner Agent runtime.
+
 Built on branch `codex/intake-operating-model`. Not deployed or live-verified.
 Reviewed specification: [Operating Model](https://app.notion.com/p/40fff732fc34810eac53f085a6d47576), version 2026-11-05.2.
 

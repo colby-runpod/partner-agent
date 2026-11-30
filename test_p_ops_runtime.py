@@ -108,7 +108,7 @@ class RuntimeTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_deployment_image_includes_runtime_workflow_module(self):
-        dockerfile = Path(__file__).with_name("Dockerfile").read_text()
+        dockerfile = Path(__file__).with_name("Dockerfile.partner-ops").read_text()
         self.assertIn("p_ops_workflow.py", dockerfile)
 
     def test_dashboard_requires_auth_and_escapes_source(self):
