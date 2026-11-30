@@ -29,6 +29,7 @@ print('Receipt guards passed; worker holds released')
 '''
 
 def main():
+    raise RuntimeError('Legacy deployment retired. Posting-only cutover requires Colby approval, approved existing credentials, migration and an explicit replacement of the revision-36 command. See POSTING_SERVICE.md.')
     image=os.environ['DEPLOY_IMAGE']
     config=aws('ecs','describe-express-gateway-service','--service-arn',SERVICE)['service']['activeConfigurations'][0]
     old=aws('ecs','list-tasks','--cluster','default','--service-name','team-partner-agent-a223')['taskArns']

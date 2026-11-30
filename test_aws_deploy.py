@@ -7,10 +7,13 @@ from scripts import deploy_aws_standby as deploy
 
 
 class DeploymentTests(unittest.TestCase):
-    def test_active_runtime_modules_are_copied_into_image(self):
+    def test_posting_image_excludes_legacy_workers(self):
         dockerfile = Path(__file__).with_name('Dockerfile').read_text()
-        self.assertIn('review.py working_task_brief.py tasks.py', dockerfile)
-        self.assertIn('p_ops_runtime.py p_ops_service.py', dockerfile)
+        self.assertIn('posting.py posting_state.py posting_service.py', dockerfile)
+        self.assertNotIn('review.py', dockerfile)
+        self.assertNotIn('intake_alignment.py', dockerfile)
+        ops = Path(__file__).with_name('Dockerfile.partner-ops').read_text()
+        self.assertIn('p_ops_runtime.py p_ops_service.py', ops)
 
     def test_working_task_brief_is_owned_only_by_partner_ops(self):
         review = Path(__file__).with_name('review.py').read_text()
