@@ -75,6 +75,23 @@ class PostingTests(unittest.TestCase):
         self.assertEqual(self.error(),'channel_not_allowed');self.assertEqual(self.status(2),'Posted')
         self.assertEqual(len(self.remote.messages),1)
 
+    def test_notion_request_ids_do_not_block_delivery_but_page_edits_do(self):
+        for edit in (False, True):
+            with self.subTest(edit=edit):
+                a=page(200+int(edit));self.setup_box(a)
+                get=self.remote.get;reads=[]
+                def fresh(id):
+                    result=get(id);reads.append(id)
+                    result['request_id']='request-'+str(len(reads))
+                    if edit and len(reads)==2:
+                        result['properties']['Body']['rich_text'][0]['text']['content']='Changed by Claude'
+                    return result
+                self.remote.get=fresh
+                self.box.poll()
+                self.assertEqual(len(self.remote.messages),0 if edit else 1)
+                self.box.poll();self.box.poll()
+                self.assertEqual(len(self.remote.messages),1)
+
     def test_mechanical_errors(self):
         for body,error in [('', 'empty_body'),('[link](https://example.com)','markdown_link'),
                            ('<http://example.com|x>','http_link'),('https://example.com/abc...','truncated_url'),

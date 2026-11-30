@@ -234,7 +234,9 @@ class Poster:
         if error:self.fail(page,error);return
         # Re-read immediately before send; cancellation and edits never authorize stale sends.
         current=self.remote.get(key)
-        if current!=page:return
+        # Notion returns a fresh request_id on every read. It is response metadata,
+        # not a page edit; keep every other field in the final stale-send check.
+        if {k:v for k,v in current.items() if k!='request_id'} != {k:v for k,v in page.items() if k!='request_id'}:return
         self.state.put(key,{'state':'sending','fingerprint':fingerprint,'since':now,'channel':channel})
         self.state.check()  # Lost session/lock terminates worker; no silent reconnect.
         try:
